@@ -4,7 +4,7 @@
 textarea{width:100%;font:17px/1.8 inherit;font-family:inherit;font-size:17px;line-height:1.8;color:inherit;background:transparent;resize:vertical;border:1px solid #967a473d;border-radius:6px;padding:10px;flex:1;min-height:64px}.back textarea{resize:none}button.primary{background:#174737;color:white;padding:11px 21px}button.outline{border:1px solid #365c49;padding:10px 17px}.controls{margin-top:24px;display:flex;justify-content:center;gap:12px}.controls button{flex:1}.eyebrow{letter-spacing:3px;font-size:13px}.pick{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap}.pick button{border:1px solid #20483955;border-radius:9px;padding:7px 15px}.pick .current{background:#ffdea0;border-color:#bd9029}dialog{border:0;border-radius:17px;background:#fff9ec;padding:22px;color:inherit;width:min(94%,550px);max-height:90dvh}dialog::backdrop{background:#12332688}dialog img{width:100%;display:block;margin:12px auto}dialog .item{width:100%;border-bottom:1px solid #244d3933;border-radius:0;text-align:left;padding:12px 0}.label{display:block;text-align:center;margin-top:10px}#note{display:block;text-align:center;font-size:12px}#note:empty{display:none}.draw{animation:draw .45s ease}@keyframes draw{40%{transform:translate(8%,-3%) rotate(6deg);opacity:.5}}
 @media(max-width:760px){main{display:flex;flex-direction:column;padding:15px 0 24px;gap:12px}aside{text-align:center}aside p,aside .eyebrow,aside br,aside .muted,aside h1{display:none}.pick{margin:0;justify-content:center}header,footer{padding:10px 0}header b{font-size:16px}header button{padding:5px}section{width:min(88vw,52vh,420px)}.controls{margin-top:17px}.controls button{padding:10px 3px;font-size:15px}.back{gap:5px}.back h3{font-size:17px}footer{justify-content:center}body:has(.open) section{width:min(94vw,420px)}.stack:has(.open){min-height:475px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#voice{background:#fce5ac;color:#6c391f;padding:5px 12px}#lang{font:inherit;color:inherit;border:1px solid #c8b98e;background:#fff9ec;padding:8px;border-radius:10px}textarea{word-break:normal;overflow-wrap:anywhere;line-break:strict}button:disabled{opacity:.5}button[hidden]{display:none}#listen{display:block;margin-bottom:8px}#review{margin:6px 0}#review textarea{background:#f7efd9}#signature{min-width:0;width:43%;padding:8px;border:1px solid #ad9c755f;background:transparent;border-radius:8px;font:16px inherit;font-size:16px;color:inherit}#choose,#remove{font-size:14px;padding:7px}#poster img{max-height:58dvh;width:auto;max-width:100%;border-radius:7px}#poster{display:flex;justify-content:center}#out{padding-bottom:5px}</style><header><b>✦ 喜多的工作坊</b><div><button id=list>全部 26 问</button><button id=mine>我的卡册</button></div></header>
+#voice{background:#fce5ac;color:#6c391f;padding:5px 12px}#lang{font:inherit;color:inherit;border:1px solid #c8b98e;background:#fff9ec;padding:8px;border-radius:10px}textarea{word-break:normal;overflow-wrap:anywhere;line-break:strict}button:disabled{opacity:.5}button[hidden]{display:none}#listen{display:block;margin-bottom:8px}#review{margin:6px 0}#review textarea{background:#f7efd9}#signature{min-width:0;width:43%;padding:8px;border:1px solid #ad9c755f;background:transparent;border-radius:8px;font:16px inherit;font-size:16px;color:inherit}#choose,#remove{font-size:14px;padding:7px}#poster img{max-height:58dvh;width:auto;max-width:100%;border-radius:7px}#poster{display:flex;justify-content:center}#out{padding-bottom:5px}details{overflow-wrap:anywhere;padding:9px 0;border-bottom:1px solid #3454}summary{cursor:pointer}#state{padding:0 8px}#historyBtn{font-size:15px}</style><header><b>✦ 喜多的工作坊</b><div><button id=list>全部 26 问</button><button id=mine>我的卡册</button></div></header>
 <main><aside><strong class=eyebrow>一起写着跨年　/　年度回望</strong><h1>26 个问题，<br>写下我的 <em>2026</em></h1><p>串起散落的生活片段，重新看见这一年的自己。<br>翻到背面，留下一句也好。</p><small class=muted id=theme></small><div class=pick id=pair></div></aside>
 <section><div class=stack><div class=flip id=flip><button class=face id=front aria-label="翻到背面写答案"><img id=pic></button><div class=back inert id=back><div class=row><strong id=no></strong><button id=returnBtn>↶ 看正面</button></div><h3 id=q></h3><div hidden class=hint id=hint></div><textarea id=answer aria-label="我的回答" placeholder="此刻，最先浮现在我脑海里的是……"></textarea><div class=row><button id=ask>✦ 再问我一句</button><button id=voice title="普通话识别，语音可能由浏览器的识别服务处理">语音输入</button><small id=count></small></div><small id=note></small></div></div></div><div class=controls><button class=outline id=random>再抽一张</button><button class=primary id=write>翻面写一写 ↗</button></div><small class=label id=state></small></section></main>
 <footer><div>喜多的工作坊　<a href="https://wangting-theodora.github.io/garbage-post-intention-card/" target=_blank rel=noreferrer>意图卡 ↗</a>　<a href="https://wangting-theodora.github.io/garbage-post-intention-card/progress/" target=_blank rel=noreferrer>今日报喜 ↗</a></div><button id=privacy>保存与隐私</button></footer>
@@ -15,22 +15,79 @@ for(let c of cards){let v="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"108
 let notes={},ok=true,idx=0,side=false,j=0,allow=false,started=new Set();
 try{notes=JSON.parse(localStorage.getItem(key)||'{}');allow=localStorage.getItem(key+'.count')==='yes'}catch{ok=false}
 function log(event){if(!allow||!stats)return;if(event==='visit'){let day=new Date().toLocaleDateString('sv-SE');try{if(localStorage.getItem(key+'.day')!==day){log('daily');localStorage.setItem(key+'.day',day)}}catch{}}fetch('/count',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event,card:idx+1}),referrerPolicy:'no-referrer',credentials:'omit'}).catch(()=>{})}
-function save(){try{localStorage.setItem(key,JSON.stringify(notes));ok=true}catch{ok=false}statusText()}
-function statusText(){$('state').textContent=ok?'仅存于当前浏览器 · 已写 '+all()+' 张 · 记得备份':'未能保存，请从「我的卡册」导出备份';$('count').textContent=Array.from($('answer').value).length+' 字'}
-function turn(v){stopVoice();$('note').textContent='';side=v;$('flip').classList.toggle('open',v);$('front').inert=v;$('back').inert=!v;$('write').textContent=v?'制作分享图':notes[idx+1]?'翻面看回答 ↗':'翻面写一写 ↗';if(v){log('flip');$('answer').focus({preventScroll:true})}}
+const archiveKey=key+'.versions',stampKey=key+'.upgrade.v1',metaKey=key+'.export'
+let stale=false,blocked=false,warning='',lastEdit=0,activeId=0
+function valid(o){return o&&typeof o==='object'&&!Array.isArray(o)&&Object.entries(o).every(([k,v])=>cards.some(c=>String(c.id)===k)&&typeof v==='string')}
+function readStore(k,def){try{return JSON.parse(localStorage.getItem(k))??def}catch{return def}}
+function initProtection(){
+try{
+let raw=localStorage.getItem(key)
+if(raw!==null&&!valid(JSON.parse(raw)))throw Error()
+}catch{blocked=true;notes={};ok=false;return}
+try{if(!localStorage.getItem(stampKey))localStorage.setItem(stampKey,JSON.stringify({time:Date.now(),data:notes}))}catch{warning='未能创建升级快照，请导出备份。'}
+}
+initProtection()
+function historyData(){return readStore(archiveKey,{})}
+function remember(id,value,why){
+if(!value)return true
+try{let h=historyData(),ls=h[id]||[]
+if(ls[0]?.value===value)return true
+ls.unshift({time:Date.now(),value,why});h[id]=ls.slice(0,5)
+localStorage.setItem(archiveKey,JSON.stringify(h));return true
+}catch{warning='未能保存历史，请导出备份。';return false}}
+function writeAnswer(id,v,why='修改前'){
+let old=notes[id],now=Date.now()
+if(old===v)return
+if(old&&(!v.trim()||why!=='修改前'||id!==activeId||now-lastEdit>8000||v.length<old.length-8)){
+if(!remember(id,old,v.trim()?why:'清空前')&&!v.trim()){$('answer').value=old;statusText();return}}
+activeId=id;lastEdit=now
+if(v.trim())notes[id]=v;else delete notes[id]
+save()}
+function report(){let m=readStore(metaKey,{}),n=Object.keys(notes).filter(k=>!m.ids?.includes(k)).length
+return {due:n>=3,msg:m.time?'最近发起导出 · '+new Date(m.time).toLocaleString('zh-CN',{hour12:false})+'，请确认文件已保存。':'尚未记录导出时间。'}}
+function save(){if(blocked||stale){ok=false;statusText();return}
+try{localStorage.setItem(key,JSON.stringify(notes));ok=true}catch{ok=false}statusText()}
+function statusText(){
+let tip=stale?'另一个页面更新了卡册，请先导出再刷新。':blocked?'本机数据读取失败，已暂停写入，请勿清除数据。':!ok?'未能保存，请从「我的卡册」导出备份':warning||'本机已写 '+all()+' 张'+(report().due?' · 到「我的卡册」备份一下吧':' · 仅存于此浏览器')
+$('state').textContent=tip;$('count').textContent=Array.from($('answer').value).length+' 字'
+}
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null){stale=true;statusText()}})
+function historyView(){
+modal('找回旧文字','<button id="goMine">← 我的卡册</button><p class="muted">每张卡保留最近 5 个旧版本。恢复会替换这张卡的当前文字。历史与升级快照仅存在此浏览器，清除网站数据后无法找回。</p>')
+$('goMine').onclick=()=>library(true)
+let h=historyData(),snap=readStore(stampKey,{}),total=0
+for(let c of cards){
+let id=c.id,ls=[...(h[id]||[])]
+if(snap.data?.[id])ls.push({why:'升级前',time:snap.time,value:snap.data[id]})
+if(!ls.length)continue;total+=ls.length
+let heading=document.createElement('h3');heading.textContent=String(id).padStart(2,'0')+'　'+c.question;$('content').append(heading)
+for(let item of ls){
+let d=document.createElement('details'),summary=document.createElement('summary'),p=document.createElement('p'),btn=document.createElement('button')
+summary.textContent=item.why+' · '+new Date(item.time).toLocaleString('zh-CN',{hour12:false})+' · '+item.value.slice(0,18)
+p.textContent=item.value;p.style.whiteSpace='pre-wrap';btn.className='outline';btn.textContent='恢复这一版'
+btn.onclick=()=>{if(stale||blocked){alert('请先备份并刷新页面。');return}
+if(notes[id]&&!confirm('用此版本替换这张卡的当前文字？'))return
+if(!remember(id,notes[id],'恢复前')){alert('空间不足，未替换。请先导出。');return}
+notes[id]=item.value;save();$('dlg').close();show(id-1);turn(true)}
+d.append(summary,p,btn);$('content').append(d)}
+}
+if(!total){$('content').append('还没有旧版本。修改或清空已写内容后，可以来这里找回。');return}
+let clear=document.createElement('button');clear.textContent='清除全部历史与升级快照';clear.style.color='#a3432a';clear.onclick=()=>{if(!confirm('将永久清除所有旧版本和升级快照，保留当前答案。确认清除？'))return
+try{localStorage.setItem(stampKey,'{}');localStorage.removeItem(archiveKey);historyView()}catch{alert('清除失败。')}};$('content').append(clear)}
+function turn(v){activeId=0;stopVoice();$('note').textContent='';side=v;$('flip').classList.toggle('open',v);$('front').inert=v;$('back').inert=!v;$('write').textContent=v?'制作分享图':notes[idx+1]?'翻面看回答 ↗':'翻面写一写 ↗';if(v){log('flip');$('answer').focus({preventScroll:true})}}
 function show(i){idx=i;j=0;let c=cards[i];$('pic').src=c.img;$('pic').alt=[c.question,c.guide,...c.followUps].join(' ');$('q').textContent=c.question;$('no').textContent='我的 2026 · '+String(c.id).padStart(2,'0');$('answer').value=notes[c.id]||'';$('hint').hidden=true;$('ask').textContent='✦ 再问我一句';$('theme').textContent=c.chapter+'　/　'+c.theme;$('pair').replaceChildren();for(let k of [i-i%2,i-i%2+1]){let b=document.createElement('button');b.textContent=(i==k?'当前卡片':'同组另一题')+' '+String(k+1).padStart(2,'0');if(i==k)b.className='current';b.onclick=()=>show(k);$('pair').append(b)}turn(false);statusText()}
-$('answer').oninput=e=>{let v=e.target.value;if(v.trim()){notes[idx+1]=v;if(!started.has(idx)){log('write');started.add(idx)}}else delete notes[idx+1];save()}
+$('answer').oninput=e=>{let v=e.target.value;if(v.trim()&&!started.has(idx)){log('write');started.add(idx)}writeAnswer(idx+1,v)}
 $('ask').onclick=()=>{let a=cards[idx].followUps;$('hint').hidden=j===3;if(j<3)$('hint').textContent=a[j];j=(j+1)%4;$('ask').textContent=j===3?'收起追问':j?'换个角度':'✦ 再问我一句';log('prompt')}
 $('random').onclick=()=>{let pool=cards.filter(c=>c.id!==idx+1&&!notes[c.id]);if(!pool.length)pool=cards.filter(c=>c.id!==idx+1);show(pool[Math.floor(Math.random()*pool.length)].id-1);let el=$('flip').parentNode;el.classList.remove('draw');void el.offsetWidth;el.classList.add('draw');log('draw')}
 $('front').onclick=()=>turn(true);$('returnBtn').onclick=()=>turn(false);$('write').onclick=()=>side?share():turn(true)
-function modal(title,body){stopVoice();$('title').textContent=title;$('content').innerHTML=body;$('dlg').showModal();$('dlg').scrollTop=0}
+function modal(title,body){activeId=0;stopVoice();$('title').textContent=title;$('content').innerHTML=body;$('dlg').showModal();$('dlg').scrollTop=0}
 function download(url,name){let a=document.createElement('a');a.href=url;a.download=name;a.click()}
 function backup(){if(!all()){alert('还没有写过的卡片。');return}
 let s='# 26 个问题，写下我的 2026\n\n喜多的工作坊 · 一起写着跨年\n',ch=''
 for(let c of cards){let v=notes[c.id];if(!v)continue;if(ch!==c.chapter){ch=c.chapter;s+='\n## '+ch+'\n'}
 let fence=String.fromCharCode(96).repeat(Math.max(3,...(v.match(/`+/g)||[]).map(x=>x.length+1)))
 s+='\n### '+String(c.id).padStart(2,'0')+'　'+c.question+'\n\n'+fence+'text\n'+v+'\n'+fence+'\n'}
-let url=URL.createObjectURL(new Blob([s],{type:'text/markdown;charset=utf-8'}));download(url,'我的2026书写卡册.md');setTimeout(()=>URL.revokeObjectURL(url),30000)}
+let url=URL.createObjectURL(new Blob([s],{type:'text/markdown;charset=utf-8'}));download(url,'我的2026书写卡册.md');try{localStorage.setItem(metaKey,JSON.stringify({time:Date.now(),ids:Object.keys(notes)}));statusText();library(true)}catch{alert('未能记录导出时间，请检查下载文件。')}setTimeout(()=>URL.revokeObjectURL(url),30000)}
 function restore(s){
 s=s.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n')
 if(s.trimStart().startsWith('{'))return JSON.parse(s)
@@ -40,10 +97,10 @@ for(let i=1;i<rows.length;i++){let m=rows[i].match(/^### (\d\d)　/);if(!m)conti
 let id=+m[1],f=rows[i+2]?.slice(0,-4);if(!f||!rows[i+2].endsWith('text')||data.notes[id])throw Error()
 let j=rows.indexOf(f,i+3);if(j<0)throw Error();data.notes[id]=rows.slice(i+3,j).join('\n');i=j}
 if(!Object.keys(data.notes).length)throw Error();return data}
-function library(mine){modal(mine?'我的卡册 · '+all()+' 张':'26 个问题',mine?'<small>记录只在这个浏览器里。清理数据或更换设备前请备份。支持恢复本页导出的 Markdown 和旧 JSON。备份包含完整原文，请妥善保管。</small><p><button class=outline id=exportBtn>导出 Markdown</button> <button id=importBtn>恢复备份</button><input type=file hidden id=file></p>':'');if(mine){$('exportBtn').onclick=backup;$('importBtn').onclick=()=>$('file').click();$('file').onchange=async e=>{try{let d=restore(await e.target.files[0].text());if(d.year!==2026||!d.notes||typeof d.notes!=='object'||Array.isArray(d.notes)||!Object.entries(d.notes).every(([k,v])=>cards.some(c=>String(c.id)===k)&&typeof v==='string'))throw Error();if(confirm('仅恢复空白卡片，已有内容会保留。继续吗？')){notes={...d.notes,...notes};save();show(idx);library(true)}}catch{alert('请使用本页导出的备份文件')}}}
+function library(mine){modal(mine?'我的卡册 · '+all()+' 张':'26 个问题',mine?'<small>记录只在这个浏览器里。清理数据或更换设备前请备份。支持恢复本页导出的 Markdown 和旧 JSON。备份包含完整原文，请妥善保管。</small><p><button class=outline id=exportBtn>导出 Markdown</button> <button id=importBtn>恢复备份</button><input type=file hidden id=file></p>':'');if(mine){let line=document.createElement('p');line.className='muted';line.textContent=report().msg;let hist=document.createElement('button');hist.id='historyBtn';hist.textContent='历史版本与误删恢复 ›';hist.className='outline';hist.onclick=historyView;$('content').append(line,hist);$('exportBtn').onclick=backup;$('importBtn').onclick=()=>$('file').click();$('file').onchange=async e=>{try{let d=restore(await e.target.files[0].text());if(d.year!==2026||!d.notes||typeof d.notes!=='object'||Array.isArray(d.notes)||!Object.entries(d.notes).every(([k,v])=>cards.some(c=>String(c.id)===k)&&typeof v==='string'))throw Error();if(confirm('仅恢复空白卡片，已有内容会保留。继续吗？')){notes={...d.notes,...notes};save();show(idx);library(true)}}catch{alert('请使用本页导出的备份文件')}}}
 let ch='';for(let c of cards){let val=notes[c.id];if(mine&&!val)continue;if(c.chapter!==ch){ch=c.chapter;let h=document.createElement('h3');h.textContent=ch;$('content').append(h)}let b=document.createElement('button');b.className='item';b.textContent=(val?'✦ ':'')+String(c.id).padStart(2,'0')+'　'+c.question;if(mine){let t=document.createElement('div');t.className='muted';t.textContent=val.slice(0,54);b.append(t)}b.onclick=()=>{$('dlg').close();show(c.id-1);if(mine)turn(true)};$('content').append(b)}if(mine&&!all())$('content').append('翻到卡片背面，写过的故事会出现在这里。')}
 $('mine').onclick=()=>library(true);$('list').onclick=()=>library(false);
-$('privacy').onclick=()=>{modal('保存与隐私','<p>原文只保存在当前浏览器，未加密。共享设备上的其他使用者也可能看到。清空一张卡的文字即可删除该条。请定期在卡册中备份。</p><p>「再问我一句」使用卡片原有的追问，不会把答案发给 AI。语音输入仅识别普通话，浏览器可能将音频交给语音识别服务处理，本站不保存录音。制作分享图时，请先检查是否包含他人隐私。</p>'+(stats?'<label><input type=checkbox id=agree> 允许统计使用次数</label><p>按本机日期估算每日浏览器数。只发送动作和题号，服务器按日累计打开、抽卡、翻面、首次输入、查看追问和生成图片的次数。不发送正文或设备标识。可随时关闭。</p>':'当前版本不上传统计数据。'));if(stats){$('agree').checked=allow;$('agree').onchange=e=>{allow=e.target.checked;try{localStorage.setItem(key+'.count',allow?'yes':'no')}catch{}if(allow)log('visit')}}}
+$('privacy').onclick=()=>{modal('保存与隐私','<p>原文只保存在当前浏览器，未加密。共享设备上的其他使用者也可能看到。清空答案后，本机仍可能保留旧文字。要彻底移除，请再到「我的卡册 → 历史版本与误删恢复」清除全部历史和升级快照。请定期在卡册中备份。</p><p>「再问我一句」使用卡片原有的追问，不会把答案发给 AI。语音输入仅识别普通话，浏览器可能将音频交给语音识别服务处理，本站不保存录音。制作分享图时，请先检查是否包含他人隐私。</p>'+(stats?'<label><input type=checkbox id=agree> 允许统计使用次数</label><p>按本机日期估算每日浏览器数。只发送动作和题号，服务器按日累计打开、抽卡、翻面、首次输入、查看追问和生成图片的次数。不发送正文或设备标识。可随时关闭。</p>':'当前版本不上传统计数据。'));if(stats){$('agree').checked=allow;$('agree').onchange=e=>{allow=e.target.checked;try{localStorage.setItem(key+'.count',allow?'yes':'no')}catch{}if(allow)log('visit')}}}
 function mixed(s){return s.replace(/(\p{Script=Han})(?=[\p{Script=Latin}0-9])/gu,'$1 ').replace(/([\p{Script=Latin}0-9])(?=\p{Script=Han})/gu,'$1 ')}
 function tidy(raw){
 return raw.split('\n').map(line=>{
